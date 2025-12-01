@@ -1,4 +1,14 @@
 Rails.application.routes.draw do
+  # Public site
+  root "home#index"
+
+  # For now we only have the home page.
+  # Later we'll add:
+  # resources :movies, only: [:index, :show]
+  # resources :lists do
+  #   resources :bookmarks, only: [:create, :destroy]
+  # end
+
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
@@ -11,4 +21,10 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   # root "posts#index"
+
+  # Admin namespace placeholder for the future
+  namespace :admin do
+    # e.g. admin/dashboard, admin/users, admin/movies
+    get "dashboard", to: "dashboard#index"
+  end
 end

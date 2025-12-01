@@ -1,29 +1,95 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title><%= content_for(:title) || "Moviewala" %></title>
+    <title>Moviewala</title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="application-name" content="Moviewala">
-    <meta name="mobile-web-app-capable" content="yes">
+
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
-    <%= yield :head %>
-
-    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
-    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
-
-    <link rel="icon" href="/icon.png" type="image/png">
-    <link rel="icon" href="/icon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/icon.png">
-
-    <%# Includes all stylesheet files in app/assets/stylesheets %>
-    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
 
-  <body>
-    <%= yield %>
+  <body class="bg-body-tertiary">
+    <!-- Top navigation bar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom">
+      <div class="container-fluid px-4">
+        <!-- Logo -->
+        <a class="navbar-brand fw-semibold" href="/">
+          Moviewala
+        </a>
+
+        <!-- Mobile toggle -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Nav links -->
+        <div class="collapse navbar-collapse" id="mainNavbar">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a class="nav-link" href="#">Movies</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">Lists</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">Members</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">Journal</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">Log</a>
+            </li>
+          </ul>
+
+          <!-- Right side: search + profile/auth -->
+          <form class="d-none d-md-flex me-3" role="search">
+            <input class="form-control form-control-sm" type="search" placeholder="Search movies, lists, people…" aria-label="Search">
+          </form>
+
+          <ul class="navbar-nav mb-2 mb-lg-0">
+            <!-- TODO: replace with real auth logic -->
+            <li class="nav-item">
+              <a class="nav-link" href="#">Sign in</a>
+            </li>
+            <li class="nav-item ms-lg-2">
+              <a class="btn btn-sm btn-dark" href="#">Sign up</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main page content -->
+    <main class="container-xl py-4">
+      <div class="row justify-content-center">
+        <div class="col-12 col-xl-10">
+          <%= yield %>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-top bg-white py-3 mt-auto">
+      <div class="container-xl">
+        <div class="row justify-content-between align-items-center">
+          <div class="col-auto">
+            <small class="text-muted">
+              © <%= Time.current.year %> Moviewala
+            </small>
+          </div>
+          <div class="col-auto">
+            <small class="text-muted">
+              <a href="#" class="text-muted text-decoration-none me-3">About</a>
+              <a href="#" class="text-muted text-decoration-none me-3">Terms</a>
+              <a href="#" class="text-muted text-decoration-none">Privacy</a>
+            </small>
+          </div>
+        </div>
+      </div>
+    </footer>
   </body>
 </html>
